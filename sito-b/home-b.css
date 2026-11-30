@@ -57,10 +57,6 @@ a {
   text-decoration: none;
   margin-right: auto;
 }
-.logo i {
-  color: var(--arancio);
-  margin-right: 0.5rem;
-}
 .nav nav a {
   margin-left: 1.8rem;
   text-decoration: none;
@@ -159,24 +155,6 @@ a {
   margin-bottom: 1.8rem;
   color: var(--teal);
 }
-.chips {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-.chips li {
-  background: var(--sabbia);
-  border: 1.5px solid #f0d9a8;
-  padding: 0.6rem 1.2rem;
-  border-radius: 99px;
-  font-weight: 500;
-}
-.chips i {
-  color: var(--arancio);
-  margin-right: 0.5rem;
-}
 .servizi {
   list-style: none;
   padding: 0;
@@ -214,34 +192,10 @@ a {
   margin-left: auto;
   margin-right: auto;
 }
-.flotta {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.4rem;
-}
-.flotta article {
-  background: #fff;
-  border-radius: 16px;
-  padding: 1.5rem;
-  border-top: 6px solid var(--arancio);
-}
-.flotta img {
-  display: block;
-  margin: 0 auto 1rem;
-}
 .posti {
   color: var(--teal);
   font-weight: 600;
   margin-bottom: 0.5rem;
-}
-.flotta ul {
-  list-style: none;
-  padding: 0;
-  font-size: 0.95rem;
-}
-.flotta li i {
-  width: 1.4rem;
-  color: var(--arancio);
 }
 .fine {
   text-align: center;
@@ -283,7 +237,6 @@ footer b {
     grid-template-columns: 1fr 1fr;
   }
   .servizi,
-  .flotta,
   footer {
     grid-template-columns: 1fr;
   }
@@ -384,5 +337,180 @@ body {
   }
   .sez h2 {
     font-size: 1.8rem;
+  }
+}
+
+/* ---- Dal 1970, perché noi, pullman, WhatsApp ---- */
+.logo {
+  display: flex;
+  align-items: center;
+  line-height: 1.1;
+}
+.dal {
+  display: inline-block;
+  background: var(--arancio);
+  color: var(--teal2);
+  font: 700 0.9rem Outfit;
+  padding: 0.25rem 0.9rem;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+}
+.perche {
+  background: var(--teal2);
+  color: #fff;
+  padding: 4.5rem 5vw;
+  margin-top: 3rem;
+}
+.perche h2 {
+  font-size: 2.2rem;
+  margin: 0 auto 2.2rem;
+  max-width: 1100px;
+}
+.perche ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.perche i {
+  font-size: 1.6rem;
+  color: var(--arancio);
+  margin-bottom: 0.8rem;
+}
+.perche h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+.perche p {
+  color: #c6e0dd;
+}
+.pullman {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.pullman img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 12px 14px rgba(11, 59, 64, 0.25));
+}
+.pullman .posti {
+  font: 800 2.4rem Outfit;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+.dotazioni {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1.2rem;
+  font-weight: 500;
+}
+.dotazioni i {
+  width: 1.6rem;
+  color: var(--arancio);
+}
+.fine .cta {
+  margin: 0 0.4rem 0.8rem;
+}
+.wa-btn {
+  display: inline-block;
+  background: #1a8f4a;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+  margin: 0 0.4rem 0.8rem;
+}
+.wa-btn:hover {
+  background: var(--teal2);
+}
+.wa-btn i {
+  margin-right: 0.4rem;
+}
+.wa-float {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1a8f4a;
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: 99px;
+  text-decoration: none;
+  font: 700 1rem Inter;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.wa-float i {
+  font-size: 1.7rem;
+}
+.wa-float:hover {
+  background: var(--teal2);
+}
+@media (max-width: 900px) {
+  .pullman {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .perche ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .perche ul {
+    grid-template-columns: 1fr;
+  }
+  .perche h2 {
+    font-size: 1.8rem;
+  }
+  .wa-float span {
+    display: none;
+  }
+  .wa-float {
+    padding: 0.8rem;
+  }
+  .dotazioni {
+    grid-template-columns: 1fr;
+  }
+  .pullman .posti {
+    font-size: 2rem;
+  }
+}
+
+/* allineamento sezioni */
+.sez {
+  max-width: calc(1100px + 10vw);
+}
+
+/* logo */
+.logo img {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+@media (max-width: 600px) {
+  .logo img {
+    height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .nav .cta {
+    display: none;
+  }
+  .nav {
+    justify-content: center;
+  }
+  .logo {
+    margin-right: 0;
   }
 }
