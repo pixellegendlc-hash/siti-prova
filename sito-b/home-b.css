@@ -80,8 +80,8 @@ a {
 }
 .hero {
   position: relative;
-  height: 560px;
-  background: url(img/panorama.jpg) center bottom/cover;
+  height: 640px;
+  background: url(img/panorama-bombardieri.jpg) 12% bottom/cover;
   color: #fff;
 }
 .hero::before {
@@ -393,7 +393,7 @@ body {
   gap: 3rem;
   align-items: center;
 }
-.pullman img {
+.pullman-main {
   width: 100%;
   display: block;
   filter: drop-shadow(0 12px 14px rgba(11, 59, 64, 0.25));
@@ -513,4 +513,12 @@ body {
   .logo {
     margin-right: 0;
   }
+}
+
+.pullman-main {
+  height: auto;
+}
+
+.fondo {
+  max-width: none;
 }
