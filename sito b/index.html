@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="img/favicon.png" />
+    <meta name="description" content="Autoservizi Bombardieri, dal 1970: noleggio pullman con autista per gite scolastiche, trasporto aziendale, tour di gruppo e transfer aeroporto. Preventivo entro 24 ore." />
+    <meta name="theme-color" content="#0b3b40" />
+    <meta name="robots" content="noindex" />
+    <title>Autoservizi Bombardieri – Gite e viaggi di gruppo in pullman</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="home-b.css" />
+  </head>
+  <body>
+    <div class="utility">
+      <a href="tel:+390350000000"><i class="fa-solid fa-phone"></i> 035 000 0000</a
+      ><a href="mailto:info@esempio.it"><i class="fa-solid fa-envelope"></i> info@esempio.it</a
+      ><span>Preventivo entro 24 ore</span>
+    </div>
+    <header class="nav">
+      <a class="logo" href="#"
+        ><img src="img/logo.svg" alt="Autoservizi Bombardieri, dal 1970" width="1257" height="249"
+      /></a>
+      <nav>
+        <a href="#perche">Perché noi</a><a href="#servizi">Servizi</a><a href="#pullman">Pullman</a
+        ><a href="#contatti">Contatti</a>
+      </nav>
+      <a class="cta" href="#preventivo">Chiedi un preventivo</a>
+    </header>
+    <section class="hero">
+      <div class="hero-c">
+        <span class="dal">Dal 1970</span>
+        <h1>La gita perfetta comincia dal pullman giusto.</h1>
+        <p>
+          Dal 1970 organizziamo viaggi di gruppo in giornata o di più giorni, con autisti che
+          conoscono ogni strada.
+        </p>
+      </div>
+    </section>
+    <div class="quote-wrap" id="preventivo">
+      <form class="quote" id="form-preventivo" action="mailto:info@esempio.it" method="post" enctype="text/plain">
+        <label>Partenza<input name="partenza" placeholder="Es. Bergamo" required autocomplete="off" /></label
+        ><label>Destinazione<input name="destinazione" placeholder="Es. Lago di Garda" required autocomplete="off" /></label
+        ><label>Data<input type="date" name="data" required /></label
+        ><label>Passeggeri<input type="number" min="1" max="55" inputmode="numeric" name="passeggeri" placeholder="40" required /></label>
+        <div class="tappe" id="tappe">
+          <div class="tappa">
+            <label
+              ><span class="t">Tappe <small>(non obbligatorio)</small></span
+              ><input name="tappa1" placeholder="Es. Sosta a Verona"
+            /></label>
+            <button type="button" class="piu" aria-label="Aggiungi un’altra tappa">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit">Richiedi preventivo</button>
+      </form>
+    </div>
+    <section id="perche" class="perche">
+      <h2>Perché scegliere noi</h2>
+      <ul>
+        <li>
+          <i class="fa-solid fa-tags"></i>
+          <h3>Rapporto qualità/prezzo</h3>
+          <p>Preventivi chiari e competitivi, senza costi nascosti.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Sicurezza</h3>
+          <p>Mezzi revisionati e assicurati, autisti professionisti.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <h3>Sanificazione</h3>
+          <p>Pullman puliti e sanificati prima di ogni viaggio.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-award"></i>
+          <h3>Esperienza</h3>
+          <p>Dal 1970 portiamo in viaggio scuole, aziende e gruppi.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="servizi" class="sez">
+      <h2>Un servizio per ogni gruppo</h2>
+      <ul class="servizi">
+        <li>
+          <i class="fa-solid fa-school"></i>
+          <h3>Gite scolastiche</h3>
+          <p>Uscite didattiche e viaggi d’istruzione con autisti esperti.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-building"></i>
+          <h3>Trasporto aziendale</h3>
+          <p>Navette per dipendenti, trasferte, fiere e congressi.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-mountain-sun"></i>
+          <h3>Tour di gruppo</h3>
+          <p>Escursioni in giornata e viaggi di più giorni, in Italia e in Europa.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-church"></i>
+          <h3>Pellegrinaggi</h3>
+          <p>Santuari e mete religiose, con soste programmate.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-champagne-glasses"></i>
+          <h3>Cerimonie ed eventi</h3>
+          <p>Matrimoni, concerti, trasferte sportive.</p>
+        </li>
+        <li>
+          <i class="fa-solid fa-plane-departure"></i>
+          <h3>Transfer aeroporto</h3>
+          <p>Malpensa, Orio al Serio, Linate, anche di notte.</p>
+        </li>
+      </ul>
+    </section>
+    <section id="pullman" class="sez fondo">
+      <h2>Il nostro pullman granturismo</h2>
+      <div class="pullman">
+        <img
+          class="pullman-main"
+          src="img/pullman-1.webp"
+          alt="Il pullman granturismo di Autoservizi Bombardieri"
+          width="1173"
+          height="367"
+          loading="lazy"
+        />
+        <div>
+          <p class="posti">55 posti</p>
+          <ul class="dotazioni">
+            <li><i class="fa-solid fa-snowflake"></i>Aria condizionata</li>
+            <li><i class="fa-solid fa-chair"></i>Sedili reclinabili</li>
+            <li><i class="fa-solid fa-bottle-water"></i>Frigorifero</li>
+            <li><i class="fa-solid fa-mug-hot"></i>Macchina del caffè</li>
+            <li><i class="fa-solid fa-tv"></i>TV a bordo</li>
+            <li><i class="fa-solid fa-plug"></i>Presa USB</li>
+          </ul>
+          <a class="cta" href="#preventivo">Richiedi un preventivo</a>
+        </div>
+      </div>
+    </section>
+    <section class="sez fine">
+      <h2>Dicci dove, al resto pensiamo noi.</h2>
+      <a class="cta" href="#preventivo">Richiedi un preventivo</a>
+      <a
+        class="wa-btn" rel="noopener"
+        href="https://wa.me/390350000000?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio."
+        ><i class="fa-brands fa-whatsapp"></i> Scrivici su WhatsApp</a
+      >
+    </section>
+    <div id="contatti"></div>
+    <footer>
+      <div class="fcol">
+        <b>Autoservizi Bombardieri · dal 1970</b>
+        <p>
+          Via Esempio 1, 24100 Bergamo<br />P.IVA 00000000000<br />Licenza noleggio autobus n. 000
+        </p>
+      </div>
+      <div class="fcol">
+        <b>Servizi</b>
+        <p>
+          Gite scolastiche<br />Trasporto aziendale<br />Tour e pellegrinaggi<br />Cerimonie ed
+          eventi
+        </p>
+      </div>
+      <div class="fcol">
+        <b>Contatti</b>
+        <p>035 000 0000<br />info@esempio.it<br />Lun–Ven 8:00–18:00</p>
+      </div>
+      <p class="copy">© Autoservizi Bombardieri · Pagina di prova</p>
+    </footer>
+    <a
+      class="wa-float"
+      href="https://wa.me/390350000000?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio."
+      aria-label="Scrivici su WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a
+    >
+    <script src="preventivo.js"></script>
+  </body>
+</html>
