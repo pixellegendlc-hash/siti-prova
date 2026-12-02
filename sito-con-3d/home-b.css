@@ -1,0 +1,637 @@
+:root {
+  --teal: #0f5257;
+  --teal2: #0b3b40;
+  --arancio: #f59e0b;
+  --testo: #16302f;
+  --sabbia: #fdf6e8;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+[id] {
+  scroll-margin-top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--testo);
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  font-family: Outfit, sans-serif;
+  line-height: 1.1;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--arancio);
+  outline-offset: 3px;
+}
+.utility {
+  background: var(--teal2);
+  color: #d5ecea;
+  font-size: 0.88rem;
+  display: flex;
+  gap: 1.6rem;
+  padding: 0.5rem 5vw;
+}
+.utility span {
+  margin-left: auto;
+}
+.utility a {
+  text-decoration: none;
+}
+.utility i {
+  margin-right: 0.4rem;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 5vw;
+  background: #fff;
+}
+.logo {
+  text-decoration: none;
+  margin-right: auto;
+}
+.nav nav a {
+  margin-left: 1.8rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav nav a:hover {
+  color: var(--teal);
+}
+.cta {
+  display: inline-block;
+  background: var(--arancio);
+  color: var(--teal2);
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cta:hover {
+  background: var(--teal2);
+  color: #fff;
+}
+.hero {
+  position: relative;
+  height: 640px;
+  background: url(img/panorama-bombardieri.jpg) 12% bottom/cover;
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 28, 36, 0.72), rgba(8, 28, 36, 0) 58%);
+}
+.hero-c {
+  position: relative;
+  padding: 3.5rem 5vw;
+  max-width: 760px;
+}
+.hero h1 {
+  font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.15rem;
+  max-width: 44ch;
+}
+.quote-wrap {
+  max-width: 1100px;
+  margin: -2.4rem auto 0;
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 14px 40px rgba(11, 59, 64, 0.25);
+}
+.quote {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+}
+.quote label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  font-weight: 500;
+  gap: 0.3rem;
+}
+.quote input {
+  padding: 0.75rem;
+  border: 1.5px solid #cfdcd9;
+  border-radius: 10px;
+  font: inherit;
+}
+.quote button {
+  background: var(--teal);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.85rem 1.4rem;
+  font: 600 1rem Inter;
+  cursor: pointer;
+}
+.quote button:hover {
+  background: var(--arancio);
+  color: var(--teal2);
+}
+.sez {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 4.5rem 5vw 1rem;
+}
+.sez h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.8rem;
+  color: var(--teal);
+}
+.servizi {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem 3rem;
+}
+.servizi li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  column-gap: 1rem;
+}
+.servizi i {
+  grid-row: span 2;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 12px;
+  background: var(--teal);
+  color: var(--arancio);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+.servizi h3 {
+  font-size: 1.25rem;
+}
+.fondo {
+  max-width: none;
+  background: var(--sabbia);
+  margin-top: 3rem;
+  padding-bottom: 4rem;
+}
+.fondo > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.posti {
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.fine {
+  text-align: center;
+  padding-bottom: 5rem;
+}
+.fine h2 {
+  max-width: 20ch;
+  margin: 0 auto 1.5rem;
+}
+footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 3rem 5vw 1.5rem;
+  background: var(--teal2);
+  color: #b9d6d3;
+  font-size: 0.95rem;
+}
+footer b {
+  color: #fff;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.copy {
+  grid-column: 1/-1;
+  font-size: 0.8rem;
+  border-top: 1px solid #1d5359;
+  padding-top: 1rem;
+}
+@media (max-width: 900px) {
+  .hero {
+    background-position: 14% bottom;
+  }
+  .nav nav,
+  .utility span {
+    display: none;
+  }
+  .quote {
+    grid-template-columns: 1fr 1fr;
+  }
+  .servizi,
+  footer {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 500px;
+  }
+}
+
+/* ---- Modulo preventivo: tappe facoltative + correzioni per telefono ---- */
+body {
+  overflow-x: hidden;
+}
+.quote > * {
+  min-width: 0;
+}
+.quote input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.9rem;
+  font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tappe {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.tappa {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+.tappa label {
+  flex: 1;
+  min-width: 0;
+}
+.tappa small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.quote .piu,
+.quote .meno {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+.quote {
+  grid-template-columns: repeat(4, 1fr);
+}
+.quote button[type="submit"] {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+.quote .piu,
+.quote .meno {
+  background: #fff;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+  border-radius: 10px;
+}
+.quote .piu:hover,
+.quote .meno:hover {
+  background: var(--arancio);
+  border-color: var(--arancio);
+  color: var(--teal2);
+}
+@media (max-width: 600px) {
+  .nav {
+    gap: 1rem;
+    padding: 0.8rem 4vw;
+  }
+  .cta {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  .logo {
+    font-size: 1.2rem;
+  }
+  .hero-c {
+    padding: 2.5rem 5vw;
+  }
+  .quote-wrap {
+    margin: -2.4rem 4vw 0;
+    padding: 1.2rem;
+  }
+  .quote {
+    grid-template-columns: 1fr;
+  }
+  .quote button[type="submit"] {
+    justify-self: stretch;
+  }
+  .sez h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---- Dal 1970, perché noi, pullman, WhatsApp ---- */
+.logo {
+  display: flex;
+  align-items: center;
+  line-height: 1.1;
+}
+.dal {
+  display: inline-block;
+  background: var(--arancio);
+  color: var(--teal2);
+  font: 700 0.9rem Outfit;
+  padding: 0.25rem 0.9rem;
+  border-radius: 99px;
+  margin-bottom: 1rem;
+}
+.perche {
+  background: var(--teal2);
+  color: #fff;
+  padding: 4.5rem 5vw;
+  margin-top: 3rem;
+}
+.perche h2 {
+  font-size: 2.2rem;
+  margin: 0 auto 2.2rem;
+  max-width: 1100px;
+}
+.perche ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.perche i {
+  font-size: 1.6rem;
+  color: var(--arancio);
+  margin-bottom: 0.8rem;
+}
+.perche h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+.perche p {
+  color: #c6e0dd;
+}
+.pullman {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.pullman-main {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 12px 14px rgba(11, 59, 64, 0.25));
+}
+.pullman .posti {
+  font: 800 2.4rem Outfit;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+.dotazioni {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1.2rem;
+  font-weight: 500;
+}
+.dotazioni i {
+  width: 1.6rem;
+  color: var(--arancio);
+}
+.fine .cta {
+  margin: 0 0.4rem 0.8rem;
+}
+.wa-btn {
+  display: inline-block;
+  background: #1a8f4a;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+  margin: 0 0.4rem 0.8rem;
+}
+.wa-btn:hover {
+  background: var(--teal2);
+}
+.wa-btn i {
+  margin-right: 0.4rem;
+}
+.wa-float {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1a8f4a;
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: 99px;
+  text-decoration: none;
+  font: 700 1rem Inter;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.wa-float i {
+  font-size: 1.7rem;
+}
+.wa-float:hover {
+  background: var(--teal2);
+}
+@media (max-width: 900px) {
+  .pullman {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .perche ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .perche ul {
+    grid-template-columns: 1fr;
+  }
+  .perche h2 {
+    font-size: 1.8rem;
+  }
+  .wa-float span {
+    display: none;
+  }
+  .wa-float {
+    padding: 0.8rem;
+  }
+  .dotazioni {
+    grid-template-columns: 1fr;
+  }
+  .pullman .posti {
+    font-size: 2rem;
+  }
+}
+
+/* allineamento sezioni */
+.sez {
+  max-width: calc(1100px + 10vw);
+}
+
+/* logo */
+.logo img {
+  display: block;
+  height: 58px;
+  width: auto;
+}
+@media (max-width: 600px) {
+  .logo img {
+    height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .nav .cta {
+    display: none;
+  }
+  .nav {
+    justify-content: center;
+  }
+  .logo {
+    margin-right: 0;
+  }
+}
+
+.pullman-main {
+  height: auto;
+}
+
+.fondo {
+  max-width: none;
+}
+
+/* ---- Correzioni ---- */
+.quote input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #c0392b;
+}
+.hero::before {
+  background: linear-gradient(180deg, rgba(8, 28, 36, 0.78), rgba(8, 28, 36, 0.35) 55%, rgba(8, 28, 36, 0) 80%);
+}
+.hero p {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 600px) {
+  footer {
+    padding-bottom: 5.5rem; /* spazio per il pulsante WhatsApp fisso */
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+}
+
+/* ---- Pullman: foto / vista 3D ---- */
+.pullman-media {
+  min-width: 0;
+}
+.media-switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  background: #fff;
+  border: 1.5px solid var(--teal);
+  border-radius: 99px;
+}
+.media-switch button,
+.bus-3d-viste button {
+  font: 600 0.95rem Inter, system-ui, sans-serif;
+  cursor: pointer;
+  border-radius: 99px;
+}
+.media-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  padding: 0.5rem 1.1rem;
+}
+.media-switch button i {
+  margin-right: 0.35rem;
+}
+.media-switch button[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+}
+.media-switch button[aria-pressed="false"]:hover {
+  background: var(--arancio);
+  color: var(--teal2);
+}
+.pullman-media [hidden] {
+  display: none;
+}
+.bus-3d {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 38vw, 460px);
+  background: radial-gradient(ellipse at 50% 35%, #fff, #efe4cc);
+  border-radius: 16px;
+  --progress-bar-color: var(--teal);
+}
+.bus-3d-stato {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--teal);
+  text-align: center;
+}
+.bus-3d-stato:empty {
+  display: none;
+}
+.bus-3d-viste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.8rem;
+}
+.bus-3d-viste button {
+  border: 1.5px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  padding: 0.4rem 1rem;
+}
+.bus-3d-viste button:hover {
+  background: var(--arancio);
+  border-color: var(--arancio);
+  color: var(--teal2);
+}
+.bus-3d-viste button.attiva {
+  background: var(--teal);
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .bus-3d {
+    height: 78vw;
+    min-height: 260px;
+  }
+}
