@@ -550,3 +550,88 @@ body {
     font-size: 2.1rem;
   }
 }
+
+/* ---- Pullman: foto / vista 3D ---- */
+.pullman-media {
+  min-width: 0;
+}
+.media-switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  background: #fff;
+  border: 1.5px solid var(--teal);
+  border-radius: 99px;
+}
+.media-switch button,
+.bus-3d-viste button {
+  font: 600 0.95rem Inter, system-ui, sans-serif;
+  cursor: pointer;
+  border-radius: 99px;
+}
+.media-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  padding: 0.5rem 1.1rem;
+}
+.media-switch button i {
+  margin-right: 0.35rem;
+}
+.media-switch button[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+}
+.media-switch button[aria-pressed="false"]:hover {
+  background: var(--arancio);
+  color: var(--teal2);
+}
+.pullman-media [hidden] {
+  display: none;
+}
+.bus-3d {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 38vw, 460px);
+  background: radial-gradient(ellipse at 50% 35%, #fff, #efe4cc);
+  border-radius: 16px;
+  --progress-bar-color: var(--teal);
+}
+.bus-3d-stato {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--teal);
+  text-align: center;
+}
+.bus-3d-stato:empty {
+  display: none;
+}
+.bus-3d-viste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.8rem;
+}
+.bus-3d-viste button {
+  border: 1.5px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  padding: 0.4rem 1rem;
+}
+.bus-3d-viste button:hover {
+  background: var(--arancio);
+  border-color: var(--arancio);
+  color: var(--teal2);
+}
+.bus-3d-viste button.attiva {
+  background: var(--teal);
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .bus-3d {
+    height: 78vw;
+    min-height: 260px;
+  }
+}

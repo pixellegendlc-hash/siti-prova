@@ -129,14 +129,61 @@
     <section id="pullman" class="sez fondo">
       <h2>Il nostro pullman granturismo</h2>
       <div class="pullman">
-        <img
-          class="pullman-main"
-          src="img/pullman-1.webp"
-          alt="Il pullman granturismo di Autoservizi Bombardieri"
-          width="1173"
-          height="367"
-          loading="lazy"
-        />
+        <div class="pullman-media">
+          <div class="media-switch" role="group" aria-label="Scegli come vedere il pullman">
+            <button type="button" id="vedi-foto" aria-pressed="true">
+              <i class="fa-solid fa-camera"></i> Foto
+            </button>
+            <button type="button" id="vedi-3d" aria-pressed="false">
+              <i class="fa-solid fa-cube"></i> Vista 3D
+            </button>
+          </div>
+          <div id="panel-foto">
+            <img
+              class="pullman-main"
+              src="img/pullman-1.webp"
+              alt="Il pullman granturismo di Autoservizi Bombardieri"
+              width="1173"
+              height="367"
+              loading="lazy"
+            />
+          </div>
+          <div id="panel-3d" hidden>
+            <model-viewer
+              class="bus-3d"
+              id="bus"
+              alt="Modello 3D del pullman verde Bombardieri, con interni visibili"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="1500"
+              rotation-per-second="18deg"
+              camera-orbit="38deg 80deg 80%"
+              min-camera-orbit="auto 25deg 1.5m"
+              max-camera-orbit="auto 95deg 120%"
+              min-field-of-view="12deg"
+              max-field-of-view="80deg"
+              field-of-view="30deg"
+              environment-image="neutral"
+              exposure="1.05"
+              shadow-intensity="1.2"
+              shadow-softness="0.8"
+              interaction-prompt="none"
+              touch-action="pan-y"
+              ar
+            ></model-viewer>
+            <p class="bus-3d-stato" id="bus-stato" role="status" aria-live="polite">
+              Caricamento del modello 3D…
+            </p>
+            <div class="bus-3d-viste" id="bus-viste">
+              <button type="button" data-angolo="38deg 80deg">Tre quarti</button>
+              <button type="button" data-angolo="0deg 87deg">Lato porta</button>
+              <button type="button" data-angolo="180deg 87deg">Lato guida</button>
+              <button type="button" data-angolo="90deg 85deg">Fronte</button>
+              <button type="button" data-angolo="-90deg 85deg">Retro</button>
+              <button type="button" data-angolo="interni">Interni</button>
+            </div>
+          </div>
+        </div>
         <div>
           <p class="posti">55 posti</p>
           <ul class="dotazioni">
@@ -188,5 +235,6 @@
       ><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a
     >
     <script src="preventivo.js"></script>
+    <script src="bus3d.js"></script>
   </body>
 </html>
