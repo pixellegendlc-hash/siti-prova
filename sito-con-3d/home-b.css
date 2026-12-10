@@ -635,3 +635,36 @@ body {
     min-height: 260px;
   }
 }
+
+/* ---- Barra contatti in alto: nessun a-capo dentro ai link ---- */
+.utility a {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .utility {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.15rem 1.2rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* date: niente bordo rosso "a vuoto", stesso aspetto degli altri campi */
+.quote input[type="date"]:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #cfdcd9;
+}
+.quote input[type="date"] {
+  background: #fff;
+  color: inherit;
+  display: block;
+  text-align: left;
+  line-height: 1.2;
+}
+.quote input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+.quote input[type="date"] {
+  height: 3.25rem;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="img/favicon.png" />
+    <meta name="description" content="Richiedi un preventivo per il noleggio pullman con autista: compila il modulo e ti rispondiamo entro 24 ore. Autoservizi Bombardieri, dal 1970." />
+    <meta name="theme-color" content="#0b3b40" />
+    <meta name="robots" content="noindex" />
+    <title>Richiedi un preventivo – Autoservizi Bombardieri</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="home-b.css" />
+    <link rel="stylesheet" href="preventivo.css" />
+  </head>
+  <body>
+    <div class="utility">
+      <a href="tel:+393485400510"><i class="fa-solid fa-phone"></i> 348 540 0510</a
+      ><a href="mailto:autoservizibombardieri@gmail.com"><i class="fa-solid fa-envelope"></i> autoservizibombardieri@gmail.com</a
+      ><span>Preventivo entro 24 ore</span>
+    </div>
+    <header class="nav">
+      <a class="logo" href="index.html"
+        ><img src="img/logo.svg" alt="Autoservizi Bombardieri, dal 1970" width="1257" height="249"
+      /></a>
+      <nav>
+        <a href="index.html#perche">Perché noi</a><a href="index.html#servizi">Servizi</a
+        ><a href="index.html#pullman">Pullman</a><a href="#contatti">Contatti</a>
+      </nav>
+      <a class="cta" href="index.html">Torna alla home</a>
+    </header>
+
+    <section class="p-hero">
+      <div class="p-hero-c">
+        <span class="dal">Preventivo gratuito</span>
+        <h1>Raccontaci il tuo viaggio, al resto pensiamo noi.</h1>
+        <p>Compila il modulo: ti rispondiamo con un preventivo chiaro entro 24 ore.</p>
+      </div>
+    </section>
+
+    <div class="quote-wrap p-card" id="preventivo">
+      <p class="p-prefill" id="p-prefill" hidden>
+        <i class="fa-solid fa-circle-check"></i> Abbiamo riportato qui i dati che avevi già inserito
+        nella home: controllali e completa i campi mancanti.
+      </p>
+      <form
+        class="quote pform"
+        id="form-preventivo"
+        data-invio="email"
+        novalidate
+        action="mailto:autoservizibombardieri@gmail.com"
+        method="post"
+      >
+        <h2 class="sub full"><span>1</span> Il viaggio</h2>
+        <label>Partenza<input name="partenza" placeholder="Es. Bergamo" required autocomplete="off" /></label
+        ><label>Destinazione<input name="destinazione" placeholder="Es. Lago di Garda" required autocomplete="off" /></label
+        ><label>Data di andata<input type="date" name="data" required /></label
+        ><label><span class="t">Data di ritorno <small>(non obbligatorio)</small></span><input type="date" name="ritorno" /></label
+        ><label>Passeggeri<input type="number" min="1" max="55" inputmode="numeric" name="passeggeri" placeholder="40" required /></label
+        ><label
+          >Tipo di servizio
+          <select name="servizio">
+            <option value="">Seleziona…</option>
+            <option>Gita scolastica</option>
+            <option>Trasporto aziendale</option>
+            <option>Tour di gruppo</option>
+            <option>Pellegrinaggio</option>
+            <option>Cerimonia o evento</option>
+            <option>Transfer aeroporto</option>
+            <option>Altro</option>
+          </select></label
+        >
+        <div class="tappe full" id="tappe">
+          <div class="tappa">
+            <label
+              ><span class="t">Tappe <small>(non obbligatorio)</small></span
+              ><input name="tappa1" placeholder="Es. Sosta a Verona"
+            /></label>
+            <button type="button" class="piu" aria-label="Aggiungi un’altra tappa">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <h2 class="sub full"><span>2</span> I tuoi dati</h2>
+        <label>Nome<input name="nome" autocomplete="given-name" required /></label
+        ><label>Cognome<input name="cognome" autocomplete="family-name" required /></label
+        ><label>Email<input type="email" name="email" autocomplete="email" placeholder="nome@esempio.it" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" data-errore="Inserisci un indirizzo email valido, ad esempio nome@esempio.it." required /></label
+        ><label>Telefono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel" placeholder="Es. 333 123 4567" pattern="\+?[0-9][0-9\s.\(\)\-]{7,18}" data-errore="Inserisci un numero di telefono valido, ad esempio 333 123 4567." required /></label>
+        <label class="full"
+          ><span class="t">Note <small>(non obbligatorio)</small></span>
+          <textarea name="note" rows="4" placeholder="Orari desiderati, esigenze particolari, scuola o azienda di riferimento…"></textarea>
+        </label>
+        <label class="check full">
+          <input type="checkbox" name="privacy" required />
+          <span>Acconsento al trattamento dei miei dati per ricevere il preventivo richiesto.</span>
+        </label>
+        <button type="submit">Richiedi preventivo</button>
+        <p class="p-ok full" id="p-ok" role="status" hidden>
+          <i class="fa-solid fa-envelope-circle-check"></i> Si sta aprendo la tua app di posta con
+          la richiesta già scritta: premi <b>Invia</b> per completarla. Se non si apre, scrivici a
+          <a href="mailto:autoservizibombardieri@gmail.com">autoservizibombardieri@gmail.com</a> o su
+          <a href="https://wa.me/393485400510">WhatsApp</a>.
+        </p>
+      </form>
+    </div>
+
+    <section id="contatti" class="sez contatti">
+      <h2>Contatti</h2>
+      <p class="intro">
+        Preferisci parlarne a voce? Siamo a tua disposizione per costruire insieme il viaggio.
+      </p>
+      <ul class="c-cards">
+        <li>
+          <i class="fa-solid fa-phone"></i>
+          <h3>Telefono</h3>
+          <p><a href="tel:+393485400510">348 540 0510</a></p>
+        </li>
+        <li>
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp</h3>
+          <p>
+            <a href="https://wa.me/393485400510?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio.">Scrivici su WhatsApp</a>
+          </p>
+        </li>
+        <li>
+          <i class="fa-solid fa-envelope"></i>
+          <h3>Email</h3>
+          <p><a href="mailto:autoservizibombardieri@gmail.com">autoservizibombardieri@gmail.com</a></p>
+        </li>
+        <li>
+          <i class="fa-solid fa-clock"></i>
+          <h3>Orari</h3>
+          <p>Lunedì–Venerdì<br />8:00–18:00</p>
+        </li>
+      </ul>
+      <div class="c-dove">
+        <div class="c-info">
+          <h3><i class="fa-solid fa-location-dot"></i> Dove siamo</h3>
+          <p>
+            <b>Autoservizi Bombardieri S.n.c.</b><br />Via Provinciale 69<br />24069 Cenate Sopra (BG)
+          </p>
+          <p class="c-soc">
+            di Bombardieri Marco e C.<br />P.IVA 02599890163<br />REA BG-307720
+          </p>
+          <a
+            class="cta"
+            rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=Via+Provinciale+69,+24069+Cenate+Sopra+BG"
+            >Apri su Google Maps</a
+          >
+        </div>
+        <iframe
+          class="c-mappa"
+          title="Mappa: Autoservizi Bombardieri, Cenate Sopra"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Via+Provinciale+69,+24069+Cenate+Sopra+BG&output=embed"
+        ></iframe>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fcol">
+        <b>Autoservizi Bombardieri S.n.c.</b>
+        <p>
+          Via Provinciale 69, 24069 Cenate Sopra (BG)<br />P.IVA 02599890163<br />REA BG-307720
+        </p>
+      </div>
+      <div class="fcol">
+        <b>Servizi</b>
+        <p>
+          Gite scolastiche<br />Trasporto aziendale<br />Tour e pellegrinaggi<br />Cerimonie ed
+          eventi
+        </p>
+      </div>
+      <div class="fcol">
+        <b>Contatti</b>
+        <p>348 540 0510 (anche WhatsApp)<br />autoservizibombardieri@gmail.com<br />Lun–Ven 8:00–18:00</p>
+      </div>
+      <p class="copy">© Autoservizi Bombardieri S.n.c. di Bombardieri Marco e C. · Pagina di prova</p>
+    </footer>
+    <a
+      class="wa-float"
+      href="https://wa.me/393485400510?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio."
+      aria-label="Scrivici su WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a
+    >
+    <script src="preventivo.js"></script>
+  </body>
+</html>

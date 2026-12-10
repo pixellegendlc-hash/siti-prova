@@ -1,0 +1,305 @@
+/* ---- Pagina preventivo (si appoggia a home-b.css) ---- */
+.p-hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: flex-start;
+  background: var(--teal2) url(img/panorama-bombardieri.jpg) 12% bottom/cover;
+  color: #fff;
+  padding: 3rem 5vw 6rem;
+}
+.p-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 28, 36, 0.82), rgba(8, 28, 36, 0.35) 70%, rgba(8, 28, 36, 0.1)),
+    linear-gradient(180deg, rgba(8, 28, 36, 0.35), rgba(8, 28, 36, 0) 50%);
+}
+.p-hero-c {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.p-hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  max-width: 20ch;
+  margin-bottom: 0.9rem;
+}
+.p-hero p {
+  font-size: 1.1rem;
+  color: #e3f0ee;
+  max-width: 48ch;
+}
+
+.p-card {
+  max-width: 960px;
+  margin-top: -3rem;
+  padding: 1.8rem 2rem 2rem;
+}
+.p-prefill {
+  background: var(--sabbia);
+  border-left: 4px solid var(--arancio);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.95rem;
+}
+.p-prefill i {
+  color: #1a8f4a;
+  margin-right: 0.3rem;
+}
+.p-prefill[hidden],
+.p-ok[hidden] {
+  display: none;
+}
+
+/* griglia del modulo completo */
+.quote.pform {
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.2rem;
+  align-items: start;
+}
+.pform .full {
+  grid-column: 1/-1;
+}
+.pform label small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.pform select,
+.pform textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1.5px solid #cfdcd9;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  background: #fff;
+  color: inherit;
+}
+.pform select {
+  min-height: 2.9rem;
+}
+.pform textarea {
+  resize: vertical;
+}
+.pform input:focus,
+.pform select:focus,
+.pform textarea:focus {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+}
+.pform label .t small {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* ---- Avvisi di errore personalizzati ---- */
+.quote input.campo-errore,
+.quote select.campo-errore,
+.quote textarea.campo-errore {
+  border-color: #c0392b !important;
+  background: #fff8f7;
+}
+.errore {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  background: #fdecea;
+  border-left: 3px solid #c0392b;
+  border-radius: 8px;
+  color: #8f2418;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.errore i {
+  margin-top: 0.12rem;
+  color: #c0392b;
+}
+.quote .check {
+  flex-wrap: wrap;
+}
+.quote .check .errore {
+  flex-basis: 100%;
+}
+.pform .sub {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.3rem;
+  color: var(--teal);
+  padding-top: 0.4rem;
+}
+.pform .sub:not(:first-child) {
+  margin-top: 0.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid #e3ece9;
+}
+.pform .sub span {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--arancio);
+  color: var(--teal2);
+  font-size: 0.95rem;
+}
+.quote .check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.quote .check input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin-top: 0.15rem;
+  accent-color: var(--teal);
+  -webkit-appearance: auto;
+  appearance: auto;
+}
+.pform button[type="submit"] {
+  grid-column: 1/-1;
+  justify-self: start;
+  padding: 0.95rem 2rem;
+  font-size: 1.05rem;
+}
+.p-ok {
+  background: #e8f5ee;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+}
+.p-ok i {
+  color: #1a8f4a;
+  margin-right: 0.3rem;
+}
+.p-ok a {
+  font-weight: 600;
+}
+
+/* ---- Contatti ---- */
+.contatti {
+  padding-bottom: 4.5rem;
+}
+.contatti .intro {
+  margin: -1rem 0 2rem;
+  max-width: 56ch;
+}
+.c-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 2.4rem;
+}
+.c-cards li {
+  background: #fff;
+  border: 1.5px solid #dbe6e3;
+  border-radius: 14px;
+  padding: 1.3rem;
+  min-width: 0;
+}
+.c-cards i {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--teal);
+  color: var(--arancio);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+.c-cards h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+.c-cards a {
+  font-weight: 600;
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}
+.c-cards a:hover {
+  color: var(--arancio);
+}
+.c-dove {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+.c-info {
+  background: var(--sabbia);
+  border-radius: 14px;
+  padding: 1.6rem;
+}
+.c-info h3 {
+  font-size: 1.3rem;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+.c-info h3 i {
+  color: var(--arancio);
+  margin-right: 0.4rem;
+}
+.c-info p {
+  margin-bottom: 0.8rem;
+}
+.c-soc {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+.c-info .cta {
+  margin-top: 0.4rem;
+}
+.c-mappa {
+  width: 100%;
+  min-height: 340px;
+  border: 0;
+  border-radius: 14px;
+  background: #e3ece9;
+}
+
+@media (max-width: 900px) {
+  .c-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .c-dove {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .p-hero {
+    min-height: 400px;
+    padding: 2.4rem 5vw 5.5rem;
+    background-position: 14% bottom;
+  }
+  .p-card {
+    padding: 1.2rem;
+  }
+  .quote.pform {
+    grid-template-columns: 1fr;
+  }
+  .pform button[type="submit"] {
+    justify-self: stretch;
+  }
+  .c-cards {
+    grid-template-columns: 1fr;
+  }
+  .c-mappa {
+    min-height: 280px;
+  }
+}

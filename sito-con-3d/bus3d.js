@@ -24,20 +24,47 @@
 
   const inquadra = () => {
     if (!bus.clientWidth) return;
-    if (angolo === "interni") {
-      // telecamera nel corridoio, rivolta verso il fondo
-      bus.cameraTarget = "0.2m 2.4m 0m";
-      bus.fieldOfView = "68deg";
-      bus.cameraOrbit = "90deg 84deg 3.4m";
-      return;
-    }
     bus.cameraTarget = "auto auto auto";
     bus.fieldOfView = "30deg";
     // schermi stretti: la camera si allontana per far stare tutto il pullman
     const largo = bus.clientWidth / bus.clientHeight > 1.7;
     const testa = Math.abs(parseFloat(angolo)) === 90;
-    bus.cameraOrbit = `${angolo} ${testa ? "56%" : largo ? "66%" : "84%"}`;
+    bus.cameraOrbit = `${angolo} ${testa ? "60%" : largo ? "68%" : "98%"}`;
   };
+
+  // La telecamera non può entrare nel pullman: si può avvicinare quanto
+  // si vuole, ma l'interno si vede solo attraverso finestrini e parabrezza.
+  const MARGINE = 0.5; // metri di distanza minima dalla carrozzeria
+  const fuori = () => {
+    if (!bus.loaded) return;
+    const dim = bus.getDimensions();
+    const o = bus.getCameraOrbit();
+    const dir = [
+      Math.sin(o.phi) * Math.sin(o.theta),
+      Math.cos(o.phi),
+      Math.sin(o.phi) * Math.cos(o.theta),
+    ];
+    const mezzi = [dim.x / 2, dim.y / 2, dim.z / 2];
+    let t = Infinity; // distanza dal centro all'uscita dal parallelepipedo del pullman
+    dir.forEach((d, i) => {
+      if (Math.abs(d) > 1e-6) t = Math.min(t, mezzi[i] / Math.abs(d));
+    });
+    const minimo = t + MARGINE;
+    if (o.radius < minimo - 0.01) {
+      bus.cameraOrbit = `${o.theta}rad ${o.phi}rad ${minimo}m`;
+      bus.jumpCameraToGoal();
+    }
+  };
+  let inAttesa = false;
+  bus.addEventListener("camera-change", () => {
+    if (inAttesa) return;
+    inAttesa = true;
+    // si controlla al frame successivo, quando la nuova posizione è già applicata
+    requestAnimationFrame(() => {
+      inAttesa = false;
+      fuori();
+    });
+  });
 
   const errore = () => {
     stato.textContent = "Non riesco a caricare il modello 3D. Ecco la foto del pullman.";
