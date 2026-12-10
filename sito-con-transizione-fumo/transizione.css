@@ -1,0 +1,44 @@
+/* Transizione tra le pagine: il pullman 3D attraversa il fumo e fa comparire il sito.
+   Finché lo script non ha steso lo strato, un verde petrolio copre la pagina
+   (niente lampo di contenuto prima della transizione). */
+html.tr-attesa::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: #0b3b40;
+}
+.tr {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  overflow: hidden;
+  touch-action: none;
+}
+.tr.on {
+  display: block;
+}
+.tr canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tr-bus {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.tr-bus img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
