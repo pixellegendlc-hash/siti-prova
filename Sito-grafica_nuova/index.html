@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.documentElement.classList.add("tr-attesa");
+        setTimeout(function () {
+          document.documentElement.classList.remove("tr-attesa");
+        }, 7000);
+      })();
+    </script>
+    <link rel="icon" href="img/favicon.png" />
+    <meta name="description" content="Autoservizi Bombardieri, dal 1970: noleggio pullman con autista da Bergamo per gite scolastiche, trasporto aziendale, tour di gruppo e transfer aeroporto. Preventivo entro 24 ore." />
+    <meta name="theme-color" content="#0b3b40" />
+    <meta name="robots" content="noindex" />
+    <title>Autoservizi Bombardieri – Noleggio pullman con autista a Bergamo</title>
+    <link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="cookie.css" />
+    <link rel="preload" as="image" href="img/pullman-1.webp" />
+    <link rel="stylesheet" href="transizione.css" />
+    <script src="transizione.js" defer></script>
+  </head>
+  <body>
+    <header class="testata">
+      <div class="contenitore">
+        <a class="logo" href="index.html"
+          ><img src="img/logo.svg" alt="Autoservizi Bombardieri, dal 1970" width="1257" height="249"
+        /></a>
+        <nav class="menu" aria-label="Menu principale">
+          <a href="#chi-siamo">Chi siamo</a><a href="#servizi">Servizi</a><a href="#pullman">Il pullman</a
+          ><a href="preventivo.html#contatti">Contatti</a>
+        </nav>
+        <a class="testata-tel" href="tel:+393485400510" aria-label="Chiama 348 540 0510"
+          ><i class="fa-solid fa-phone"></i><span>348 540 0510</span></a
+        >
+        <a class="btn" href="preventivo.html"><span class="lungo">Richiedi un preventivo</span><span class="corto">Preventivo</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="apertura">
+        <div
+          class="apertura-foto"
+          role="img"
+          aria-label="Il pullman verde Bombardieri su una strada di montagna al tramonto"
+        ></div>
+        <div class="contenitore apertura-testo">
+          <h1>Noleggio pullman con autista, da Bergamo dal 1970.</h1>
+          <p>
+            Gite scolastiche, trasporto aziendale, tour e transfer per gruppi fino a 55 persone.
+            Ti mandiamo il preventivo entro 24 ore.
+          </p>
+        </div>
+      </section>
+
+      <div class="barra-preventivo contenitore" id="preventivo">
+        <form class="modulo" id="form-preventivo" action="preventivo.html" method="get">
+          <h2>Dove volete andare?</h2>
+          <div class="barra-campi">
+            <label>Partenza<input name="partenza" placeholder="Es. Bergamo" required autocomplete="off" /></label>
+            <label>Destinazione<input name="destinazione" placeholder="Es. Lago di Garda" required autocomplete="off" /></label>
+            <label>Data<input type="date" name="data" required /></label>
+            <label>Passeggeri<input type="number" min="1" max="55" inputmode="numeric" name="passeggeri" placeholder="40" required /></label>
+            <button type="submit" class="btn">Continua</button>
+          </div>
+          <div class="tappe" id="tappe">
+            <div class="tappa">
+              <label
+                ><span class="t">Tappe <small>(non obbligatorio)</small></span
+                ><input name="tappa1" placeholder="Es. Sosta a Verona"
+              /></label>
+              <button type="button" class="piu" aria-label="Aggiungi un’altra tappa">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <section class="sezione" id="chi-siamo">
+        <div class="contenitore chi-siamo">
+          <div class="testo">
+            <h2>Un’azienda di famiglia a Cenate Sopra</h2>
+            <p>
+              Dal 1970 portiamo in viaggio scuole, aziende e gruppi, in giornata o per più giorni,
+              in Italia e in Europa. Il preventivo lo prepariamo noi, il viaggio lo guida un
+              autista professionista.
+            </p>
+            <p class="firma">Autoservizi Bombardieri S.n.c. di Bombardieri Marco e C.</p>
+          </div>
+          <ul class="punti">
+            <li>
+              <h3>Prezzi chiari</h3>
+              <p>Preventivi dettagliati e competitivi, senza costi nascosti.</p>
+            </li>
+            <li>
+              <h3>Sicurezza</h3>
+              <p>Mezzi revisionati e assicurati, autisti professionisti.</p>
+            </li>
+            <li>
+              <h3>Pulizia</h3>
+              <p>Pullman puliti e sanificati prima di ogni viaggio.</p>
+            </li>
+            <li>
+              <h3>Esperienza</h3>
+              <p>Oltre cinquant’anni sulle strade, con scuole, aziende e gruppi.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sezione sezione-alt" id="servizi">
+        <div class="contenitore">
+          <h2>Servizi</h2>
+          <p class="intro-sezione">Ogni viaggio è su misura: dicci cosa ti serve e organizziamo noi orari e soste.</p>
+          <ul class="servizi">
+            <li>
+              <i class="fa-solid fa-school" aria-hidden="true"></i>
+              <h3>Gite scolastiche</h3>
+              <p>Uscite didattiche e viaggi d’istruzione con autisti esperti.</p>
+            </li>
+            <li>
+              <i class="fa-solid fa-building" aria-hidden="true"></i>
+              <h3>Trasporto aziendale</h3>
+              <p>Navette per dipendenti, trasferte, fiere e congressi.</p>
+            </li>
+            <li>
+              <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+              <h3>Tour di gruppo</h3>
+              <p>Escursioni in giornata e viaggi di più giorni, in Italia e in Europa.</p>
+            </li>
+            <li>
+              <i class="fa-solid fa-church" aria-hidden="true"></i>
+              <h3>Pellegrinaggi</h3>
+              <p>Santuari e mete religiose, con soste programmate.</p>
+            </li>
+            <li>
+              <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i>
+              <h3>Cerimonie ed eventi</h3>
+              <p>Matrimoni, concerti, trasferte sportive.</p>
+            </li>
+            <li>
+              <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+              <h3>Transfer aeroporto</h3>
+              <p>Malpensa, Orio al Serio e Linate, anche di notte.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sezione" id="pullman">
+        <div class="contenitore">
+          <h2>Il pullman</h2>
+          <div class="pullman">
+            <div class="pullman-media">
+              <div class="schede" role="group" aria-label="Scegli come vedere il pullman">
+                <button type="button" id="vedi-foto" aria-pressed="true">
+                  <i class="fa-solid fa-camera"></i> Foto
+                </button>
+                <button type="button" id="vedi-3d" aria-pressed="false">
+                  <i class="fa-solid fa-cube"></i> Vista 3D
+                </button>
+              </div>
+              <div id="panel-foto" class="pullman-foto">
+                <img
+                  src="img/pullman-1.webp"
+                  alt="Il pullman granturismo verde di Autoservizi Bombardieri, visto di lato"
+                  width="1173"
+                  height="367"
+                  loading="lazy"
+                />
+              </div>
+              <div id="panel-3d" hidden>
+                <model-viewer
+                  class="bus-3d"
+                  id="bus"
+                  alt="Modello 3D del pullman verde Bombardieri, visto da fuori"
+                  camera-controls
+                  auto-rotate
+                  auto-rotate-delay="1500"
+                  rotation-per-second="18deg"
+                  camera-orbit="38deg 80deg 80%"
+                  min-camera-orbit="auto 25deg 7.5m"
+                  max-camera-orbit="auto 92deg 120%"
+                  min-field-of-view="12deg"
+                  max-field-of-view="80deg"
+                  field-of-view="30deg"
+                  environment-image="neutral"
+                  exposure="1.05"
+                  shadow-intensity="1.2"
+                  shadow-softness="0.8"
+                  interaction-prompt="none"
+                  touch-action="pan-y"
+                  ar
+                ></model-viewer>
+                <p class="bus-3d-stato" id="bus-stato" role="status" aria-live="polite">
+                  Caricamento del modello 3D…
+                </p>
+                <div class="bus-3d-viste" id="bus-viste">
+                  <button type="button" data-angolo="38deg 80deg">Tre quarti</button>
+                  <button type="button" data-angolo="0deg 87deg">Lato porta</button>
+                  <button type="button" data-angolo="180deg 87deg">Lato guida</button>
+                  <button type="button" data-angolo="90deg 85deg">Fronte</button>
+                  <button type="button" data-angolo="-90deg 85deg">Retro</button>
+                </div>
+              </div>
+            </div>
+            <div class="scheda-tecnica">
+              <h3>Granturismo</h3>
+              <p class="sottotitolo">Per gite, tour e viaggi di più giorni.</p>
+              <dl class="dati">
+                <div class="grande"><dt>Posti a sedere</dt><dd>55</dd></div>
+                <div><dt>Aria condizionata</dt><dd>Sì</dd></div>
+                <div><dt>Sedili reclinabili</dt><dd>Sì</dd></div>
+                <div><dt>Frigorifero</dt><dd>Sì</dd></div>
+                <div><dt>Macchina del caffè</dt><dd>Sì</dd></div>
+                <div><dt>TV a bordo</dt><dd>Sì</dd></div>
+                <div><dt>Prese USB</dt><dd>Sì</dd></div>
+              </dl>
+              <a class="btn" href="preventivo.html">Richiedi un preventivo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fascia">
+        <div class="contenitore">
+          <div>
+            <h2>Hai già una data in mente?</h2>
+            <p>Mandaci partenza, destinazione e numero di persone: ti rispondiamo con un preventivo entro 24 ore.</p>
+          </div>
+          <div class="azioni">
+            <a class="btn btn-chiaro" href="preventivo.html">Richiedi un preventivo</a>
+            <a class="btn btn-bordo-chiaro" href="tel:+393485400510"><i class="fa-solid fa-phone"></i> 348 540 0510</a>
+            <a
+              class="btn btn-bordo-chiaro"
+              rel="noopener"
+              href="https://wa.me/393485400510?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio."
+              ><i class="fa-brands fa-whatsapp"></i> WhatsApp</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="piede">
+      <div class="contenitore">
+        <div class="piede-colonne">
+          <div>
+            <b>Autoservizi Bombardieri S.n.c.</b>
+            <p>
+              di Bombardieri Marco e C.<br />Via Provinciale 69, 24069 Cenate Sopra (BG)<br />P.IVA
+              02599890163<br />REA BG-307720
+            </p>
+          </div>
+          <div>
+            <b>Servizi</b>
+            <p>
+              Gite scolastiche<br />Trasporto aziendale<br />Tour e pellegrinaggi<br />Cerimonie ed eventi<br />Transfer aeroporto
+            </p>
+          </div>
+          <div>
+            <b>Contatti</b>
+            <p>
+              <a href="tel:+393485400510">348 540 0510</a> (anche WhatsApp)<br /><a
+                href="mailto:autoservizibombardieri@gmail.com"
+                >autoservizibombardieri@gmail.com</a
+              ><br />Lunedì–venerdì, 8:00–18:00
+            </p>
+          </div>
+        </div>
+        <div class="piede-fondo">
+          <span>© Autoservizi Bombardieri S.n.c. – Pagina di prova</span>
+          <a href="privacy.html">Privacy e cookie</a>
+          <button type="button" class="link-cookie" data-preferenze-cookie>Preferenze cookie</button>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="wa-float"
+      rel="noopener"
+      href="https://wa.me/393485400510?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20un%20viaggio."
+      aria-label="Scrivici su WhatsApp"
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
+    <script src="preventivo.js"></script>
+    <script src="bus3d.js"></script>
+    <script src="cookie.js"></script>
+  </body>
+</html>

@@ -1,0 +1,998 @@
+/* Autoservizi Bombardieri – foglio di stile unico
+   Font: Barlow (testi) e Barlow Semi Condensed (titoli), nati dalla segnaletica stradale.
+   Colori presi dal logo: verde petrolio e oro. */
+
+:root {
+  --verde: #0b3b40;
+  --verde-2: #12545a;
+  --oro: #b8892b;
+  --oro-chiaro: #e3c27a;
+  --inchiostro: #1a2422;
+  --grigio: #56645f;
+  --linea: #d3dbd8;
+  --fondo-alt: #eef2f0;
+  --bianco: #ffffff;
+  --errore: #b3261e;
+
+  --titoli: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --testo: "Barlow", system-ui, sans-serif;
+  --larghezza: 76rem;
+  --raggio: 3px;
+
+  /* nomi usati da cookie.css */
+  --teal: var(--verde-2);
+  --teal2: var(--verde);
+  --arancio: var(--oro);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+/* Schermi grandi: tutto cresce in proporzione (16px a 1600px, 20px a 2560px) */
+@media (min-width: 1600px) {
+  html {
+    font-size: calc(100% + (100vw - 1600px) / 240);
+  }
+}
+[id] {
+  scroll-margin-top: 6rem;
+}
+body {
+  background: var(--bianco);
+  color: var(--inchiostro);
+  font: 400 1.0625rem/1.6 var(--testo);
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: var(--verde-2);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titoli);
+  line-height: 1.1;
+  color: var(--verde);
+  letter-spacing: -0.005em;
+}
+h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.contenitore {
+  width: min(var(--larghezza), 100% - 32px);
+  margin-inline: auto;
+}
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--verde);
+  border-radius: var(--raggio);
+  background: var(--verde);
+  color: var(--bianco);
+  font: 600 1.05rem/1.2 var(--testo);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--verde-2);
+  border-color: var(--verde-2);
+}
+.btn-vuoto {
+  background: transparent;
+  color: var(--verde);
+}
+.btn-vuoto:hover {
+  background: var(--verde);
+  color: var(--bianco);
+}
+.btn-chiaro {
+  background: var(--bianco);
+  border-color: var(--bianco);
+  color: var(--verde);
+}
+.btn-chiaro:hover {
+  background: var(--oro-chiaro);
+  border-color: var(--oro-chiaro);
+  color: var(--verde);
+}
+.btn-bordo-chiaro {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--bianco);
+}
+.btn-bordo-chiaro:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--bianco);
+}
+
+/* ---------- Intestazione ---------- */
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bianco);
+  border-bottom: 1px solid var(--linea);
+}
+.testata .contenitore {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 4.75rem;
+}
+.logo img {
+  width: 12.5rem;
+  height: auto;
+}
+.menu {
+  display: flex;
+  gap: 1.8rem;
+  margin-left: auto;
+}
+.menu a {
+  color: var(--inchiostro);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover {
+  border-bottom-color: var(--oro);
+}
+.testata-tel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--verde);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.testata-tel i {
+  color: var(--oro);
+}
+.corto {
+  display: none;
+}
+.testata .btn {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  font-size: 1rem;
+}
+
+/* ---------- Apertura (home) ---------- */
+/* La foto non viene mai tagliata in verticale: la sezione ha le proporzioni della foto
+   (1743×608). Se serve più altezza per il testo, si taglia solo il lato destro
+   (montagne), mai il pullman, che sta tra il 9% e il 40% della larghezza
+   e tra il 57% e il 90% dell'altezza. */
+.apertura {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1743 / 608;
+  min-height: 32rem;
+  color: var(--bianco);
+  background: var(--verde);
+}
+.apertura-foto {
+  position: absolute;
+  inset: 0;
+  background: url("img/panorama-bombardieri.jpg") 0% 100% / cover no-repeat;
+}
+.apertura-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 33, 36, 0.78) 0%, rgba(7, 33, 36, 0.4) 36%, rgba(7, 33, 36, 0) 56%);
+}
+.apertura-testo {
+  position: relative;
+  padding-top: clamp(2rem, 3.6vw, 4.5rem);
+}
+.apertura h1 {
+  max-width: 15em;
+  color: var(--bianco);
+  font-size: clamp(2.4rem, 4.3vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.apertura p {
+  max-width: 34em;
+  margin-top: 1rem;
+  font-size: clamp(1.08rem, 1.3vw, 1.4rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Barra del preventivo veloce, agganciata sotto la foto */
+.barra-preventivo {
+  position: relative;
+  z-index: 2;
+  margin-top: -2rem;
+}
+.barra-preventivo form {
+  background: var(--bianco);
+  border-top: 4px solid var(--oro);
+  border-radius: var(--raggio);
+  box-shadow: 0 18px 40px -22px rgba(7, 33, 36, 0.5);
+  padding: 1.5rem 1.6rem 1.4rem;
+}
+.barra-preventivo h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+.barra-campi {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 1fr 0.8fr auto;
+  gap: 0.9rem;
+  align-items: start;
+}
+.barra-campi .btn {
+  margin-top: 1.6rem;
+  height: 3.125rem;
+}
+.barra-preventivo .tappe {
+  margin-top: 0.9rem;
+  max-width: 40rem;
+}
+
+/* ---------- Campi dei moduli ---------- */
+.modulo label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--inchiostro);
+  min-width: 0;
+}
+.modulo small {
+  font-weight: 400;
+  color: var(--grigio);
+}
+.modulo input:not([type="checkbox"]),
+.modulo select,
+.modulo textarea {
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #b9c5c1;
+  border-radius: var(--raggio);
+  background: var(--bianco);
+  color: var(--inchiostro);
+  font: 400 1rem/1.3 var(--testo);
+}
+.modulo textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+.modulo input:hover,
+.modulo select:hover,
+.modulo textarea:hover {
+  border-color: var(--grigio);
+}
+.modulo input:focus,
+.modulo select:focus,
+.modulo textarea:focus {
+  outline: none;
+  border-color: var(--verde-2);
+  box-shadow: 0 0 0 3px rgba(18, 84, 90, 0.18);
+}
+.modulo ::placeholder {
+  color: #85928e;
+}
+.modulo .campo-errore {
+  border-color: var(--errore) !important;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
+}
+.modulo .errore {
+  display: flex;
+  gap: 0.4rem;
+  align-items: baseline;
+  color: var(--errore);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.tappe {
+  display: grid;
+  gap: 0.7rem;
+}
+.tappa {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+.tappa label {
+  flex: 1;
+}
+.modulo .piu,
+.modulo .meno {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.125rem;
+  height: 3.125rem;
+  padding: 0;
+  border: 1px solid var(--verde);
+  border-radius: var(--raggio);
+  background: var(--bianco);
+  color: var(--verde);
+  cursor: pointer;
+}
+.modulo .piu:hover,
+.modulo .meno:hover {
+  background: var(--verde);
+  color: var(--bianco);
+}
+.modulo .piu:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Sezioni ---------- */
+.sezione {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+.sezione-alt {
+  background: var(--fondo-alt);
+}
+.intro-sezione {
+  max-width: 38em;
+  margin-top: 0.9rem;
+  color: var(--grigio);
+  font-size: 1.12rem;
+}
+
+/* Chi siamo */
+.chi-siamo {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.chi-siamo .testo p {
+  margin-top: 1.1rem;
+  max-width: 32em;
+  font-size: 1.15rem;
+}
+.firma {
+  margin-top: 1.6rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--oro);
+  color: var(--grigio);
+  font-size: 0.98rem;
+}
+.punti {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--linea);
+}
+.punti li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.punti h3 {
+  font-size: 1.2rem;
+}
+.punti p {
+  color: var(--grigio);
+}
+
+/* Servizi: righe come un orario */
+.servizi {
+  list-style: none;
+  padding: 0;
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--verde);
+}
+.servizi li {
+  display: grid;
+  grid-template-columns: 2.4rem 15rem 1fr;
+  gap: 1.2rem;
+  align-items: baseline;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.servizi i {
+  color: var(--oro);
+  font-size: 1.15rem;
+  justify-self: center;
+}
+.servizi h3 {
+  font-size: 1.4rem;
+}
+.servizi p {
+  color: var(--grigio);
+  max-width: 36em;
+}
+
+/* Il pullman */
+.pullman {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+.schede {
+  display: flex;
+  gap: 1.6rem;
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: 1.5rem;
+}
+.schede button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--grigio);
+  font: 600 1.02rem var(--testo);
+  cursor: pointer;
+}
+.schede button:hover {
+  color: var(--verde);
+}
+.schede button[aria-pressed="true"] {
+  color: var(--verde);
+  border-bottom-color: var(--oro);
+}
+.pullman-foto img {
+  width: 100%;
+  height: auto;
+}
+.bus-3d {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 36vw, 440px);
+  background: radial-gradient(ellipse at 50% 40%, #ffffff, #e4ebe8);
+  border-radius: var(--raggio);
+  --progress-bar-color: var(--verde);
+}
+.bus-3d-stato {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--grigio);
+  text-align: center;
+}
+.bus-3d-stato:empty {
+  display: none;
+}
+.bus-3d-viste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+.bus-3d-viste button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  background: var(--bianco);
+  color: var(--inchiostro);
+  font: 500 0.95rem var(--testo);
+  cursor: pointer;
+}
+.bus-3d-viste button:hover {
+  border-color: var(--verde);
+}
+.bus-3d-viste button.attiva {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--bianco);
+}
+.scheda-tecnica h3 {
+  font-size: 1.55rem;
+}
+.scheda-tecnica .sottotitolo {
+  color: var(--grigio);
+  margin-top: 0.3rem;
+}
+.dati {
+  margin: 1.4rem 0 1.8rem;
+  border-top: 2px solid var(--verde);
+}
+.dati div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.dati dt {
+  color: var(--grigio);
+}
+.dati dd {
+  font-weight: 600;
+  text-align: right;
+}
+.dati .grande dd {
+  font-family: var(--titoli);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--verde);
+}
+
+/* Fascia finale */
+.fascia {
+  background: var(--verde);
+  color: var(--bianco);
+  padding-block: clamp(3.5rem, 7vw, 5rem);
+}
+.fascia .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.fascia h2 {
+  color: var(--bianco);
+}
+.fascia p {
+  margin-top: 0.6rem;
+  max-width: 34em;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.12rem;
+}
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Piè di pagina ---------- */
+.piede {
+  background: #082c30;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.97rem;
+  padding-top: 3.5rem;
+}
+.piede-colonne {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem;
+}
+.piede b {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--bianco);
+  font: 600 1.1rem var(--titoli);
+}
+.piede a {
+  color: inherit;
+}
+.piede a:hover {
+  color: var(--bianco);
+}
+.piede-fondo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 3rem;
+  padding-block: 1.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.88rem;
+}
+.piede-fondo span {
+  margin-right: auto;
+}
+.link-cookie {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* WhatsApp sempre a portata */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: #1f8f4e;
+  color: var(--bianco);
+  font-size: 1.7rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+}
+.wa-float:hover {
+  background: #187a41;
+}
+
+/* ---------- Pagina preventivo ---------- */
+/* La testata usa la stessa foto della home (.apertura) */
+.pannello-modulo {
+  position: relative;
+  z-index: 2;
+  margin-top: -2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2.5rem;
+  align-items: start;
+}
+.pannello-modulo .modulo {
+  background: var(--bianco);
+  border-top: 4px solid var(--oro);
+  border-radius: var(--raggio);
+  box-shadow: 0 18px 40px -24px rgba(7, 33, 36, 0.45);
+  padding: clamp(1.4rem, 3.5vw, 2.4rem);
+}
+.griglia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.2rem;
+}
+.griglia .intera {
+  grid-column: 1 / -1;
+}
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.45rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--linea);
+}
+.passo span {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--bianco);
+  font-size: 1rem;
+}
+.passo-2 {
+  margin-top: 1.6rem;
+}
+.modulo .check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 400;
+  flex-wrap: wrap;
+}
+.modulo .check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: var(--verde);
+}
+.modulo .check span {
+  flex: 1;
+}
+.modulo .check .errore {
+  flex-basis: 100%;
+}
+.invio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.invio p {
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
+.avviso {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--verde-2);
+  background: var(--fondo-alt);
+  font-size: 0.98rem;
+}
+.avviso i {
+  color: var(--verde-2);
+  margin-top: 0.25rem;
+}
+.p-prefill {
+  margin-bottom: 1.3rem;
+}
+
+/* Colonna laterale: alternative al modulo */
+.lato {
+  padding-top: 3.5rem;
+}
+.lato h2 {
+  font-size: 1.45rem;
+}
+.lato > p {
+  margin-top: 0.5rem;
+  color: var(--grigio);
+}
+.recapiti {
+  margin-top: 1.2rem;
+  border-top: 2px solid var(--verde);
+}
+.recapiti div {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.recapiti dt {
+  font-size: 0.9rem;
+  color: var(--grigio);
+}
+.recapiti dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.recapiti a {
+  color: var(--verde);
+}
+
+/* Dove siamo */
+.dove {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.dove address {
+  font-style: normal;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+.dove .societa {
+  margin-top: 1rem;
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
+.dove .btn {
+  margin-top: 1.5rem;
+}
+.c-mappa {
+  width: 100%;
+  min-height: 24rem;
+  border: 0;
+  border-radius: var(--raggio);
+  background: #dfe7e4;
+}
+.mappa-blocco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--inchiostro);
+}
+.mappa-blocco .fa-map-location-dot {
+  font-size: 2rem;
+  color: var(--verde);
+}
+.mappa-blocco p {
+  max-width: 34ch;
+}
+.mappa-blocco small a {
+  color: var(--verde);
+}
+
+/* ---------- Pagina privacy ---------- */
+.legale {
+  max-width: 760px;
+  padding-block: 3rem 5rem;
+  line-height: 1.7;
+}
+.legale h1 {
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+}
+.legale h2 {
+  font-size: 1.45rem;
+  margin: 2.2rem 0 0.6rem;
+}
+.legale p,
+.legale ul {
+  margin-bottom: 0.9rem;
+}
+.legale .agg {
+  color: var(--grigio);
+  font-size: 0.95rem;
+}
+.legale table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.legale thead th {
+  border-bottom: 2px solid var(--verde);
+}
+.legale th,
+.legale td {
+  text-align: left;
+  padding: 0.65rem 0.6rem 0.65rem 0;
+  border-bottom: 1px solid var(--linea);
+  vertical-align: top;
+}
+
+/* ---------- Schermi medi ---------- */
+@media (max-width: 1020px) {
+  .menu {
+    display: none;
+  }
+  .testata-tel {
+    margin-left: auto;
+  }
+  .barra-campi {
+    grid-template-columns: 1fr 1fr;
+  }
+  .barra-campi .btn {
+    grid-column: 1 / -1;
+    margin-top: 0.2rem;
+  }
+  .chi-siamo,
+  .pullman,
+  .dove {
+    grid-template-columns: 1fr;
+  }
+  .pannello-modulo {
+    grid-template-columns: 1fr;
+  }
+  .lato {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Telefono ---------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+  .testata .contenitore {
+    gap: 0.9rem;
+    min-height: 64px;
+  }
+  .logo img {
+    width: 150px;
+  }
+  .testata-tel span {
+    display: none;
+  }
+  .testata-tel {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    border: 1px solid var(--linea);
+    border-radius: var(--raggio);
+  }
+  .testata .lungo {
+    display: none;
+  }
+  .testata .corto {
+    display: inline;
+  }
+  .testata .btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.95rem;
+  }
+  /* Telefono: il titolo sta su un cielo con gli stessi colori della foto
+     (presi dal bordo alto dell'immagine) e la foto ci sfuma dentro, intera, sotto. */
+  .apertura {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    background: linear-gradient(180deg, #1e363b 0%, #374b54 100%);
+  }
+  .apertura-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+  }
+  .apertura-foto::after {
+    background: linear-gradient(180deg, rgba(7, 33, 36, 0.55) 0%, rgba(7, 33, 36, 0.55) 16%, rgba(7, 33, 36, 0) 50%);
+  }
+  .apertura-testo {
+    padding-block: 2rem 0.4rem;
+  }
+  .barra-preventivo,
+  .pannello-modulo {
+    margin-top: -1rem;
+  }
+  .barra-preventivo form {
+    padding: 1.2rem 1rem;
+  }
+  .barra-campi,
+  .griglia {
+    grid-template-columns: 1fr;
+  }
+  .punti li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .servizi li {
+    grid-template-columns: 2rem 1fr;
+    gap: 0.25rem 0.8rem;
+  }
+  .servizi p {
+    grid-column: 2;
+  }
+  .servizi h3 {
+    font-size: 1.25rem;
+  }
+  .bus-3d {
+    height: 72vw;
+    min-height: 260px;
+  }
+  .piede-colonne {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .c-mappa {
+    min-height: 300px;
+  }
+  .fascia .azioni .btn {
+    flex: 1 1 100%;
+  }
+  .legale table,
+  .legale tbody,
+  .legale tr,
+  .legale td {
+    display: block;
+  }
+  .legale thead {
+    display: none;
+  }
+  .legale td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+  .legale tr {
+    border-bottom: 1px solid var(--linea);
+    padding: 0.7rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
